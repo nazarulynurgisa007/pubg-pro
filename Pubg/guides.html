@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides & Strategies - PUBG Mobile Pro Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        
+        .header {
+            background-color: #1a1a1a;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0b90b;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: #f0b90b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        .nav-links a.active {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8));
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #f0b90b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        
+        .categories {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #f0b90b;
+            text-align: center;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border-left: 4px solid #f0b90b;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            color: #f0b90b;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        
+        .featured-guides {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .guide-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .guide-image {
+            height: 200px;
+            background: linear-gradient(45deg, #f0b90b, #e0a90b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .guide-content {
+            padding: 25px;
+        }
+
+        .guide-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        .guide-difficulty {
+            background: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .guide-content h3 {
+            color: #f0b90b;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .guide-content p {
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .guide-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        .read-btn {
+            width: 100%;
+            background: transparent;
+            color: #f0b90b;
+            border: 2px solid #f0b90b;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .read-btn:hover {
+            background: #f0b90b;
+            color: #000;
+        }
+
+        
+        .weapons-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .weapon-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .weapon-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .weapon-icon {
+            font-size: 2rem;
+        }
+
+        .weapon-name {
+            color: #f0b90b;
+            font-size: 1.3rem;
+        }
+
+        .weapon-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weapon-stat {
+            text-align: center;
+        }
+
+        .stat-bar {
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: #f0b90b;
+            border-radius: 3px;
+        }
+
+        .damage .stat-fill { width: 95%; background: #e53e3e; }
+        .stability .stat-fill { width: 70%; }
+        .range .stat-fill { width: 85%; }
+        .fire-rate .stat-fill { width: 80%; background: #e53e3e; }
+
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .categories-grid,
+            .guides-grid,
+            .weapons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <nav class="nav">
+            <a href="file:///C:/Users/Nurgisa/Desktop/index.html" class="logo">PUBG PRO HUB</a>
+            <div class="nav-links">
+                <a href="file:///C:/Users/Nurgisa/Desktop/index.html">Home</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html">Guides</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/esports.html">Esports</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <section class="hero">
+        <h1>MASTER PUBG MOBILE</h1>
+        <p>Professional guides, weapon strategies, and map tactics to dominate every match</p>
+    </section>
+
+    
+    <section class="categories">
+        <h2 class="section-title">LEARNING CATEGORIES</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="showCategory('beginner')">
+                <div class="category-icon">🎯</div>
+                <h3>Beginner Guides</h3>
+                <p>Start your journey to Pro</p>
+            </div>
+            <div class="category-card" onclick="showCategory('weapons')">
+                <div class="category-icon">🔫</div>
+                <h3>Weapon Mastery</h3>
+                <p>Perfect your shooting skills</p>
+            </div>
+            <div class="category-card" onclick="showCategory('maps')">
+                <div class="category-icon">🗺️</div>
+                <h3>Map Strategies</h3>
+                <p>Dominate every location</p>
+            </div>
+            <div class="category-card" onclick="showCategory('advanced')">
+                <div class="category-icon">⚡</div>
+                <h3>Advanced Tactics</h3>
+                <p>Pro-level strategies</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="featured-guides">
+        <h2 class="section-title">FEATURED GUIDES</h2>
+        <div class="guides-grid">
+            <!-- Guide 1 -->
+            <div class="guide-card">
+                <div class="guide-image">🎮</div>
+                <div class="guide-content">
+                    <div class="guide-meta">
+                        <span class="guide-difficulty">Intermediate</span>
+                        <span>15 min read</span>
+                    </div>
+                    <h3>How to Win Final Zone</h3>
+                    <p>Master the art of positioning and decision making in the final circles</p>
+                    <div class="guide-stats">
+                        <div class="stat">👍 2.4k</div>
+                        <div class="stat">👁️ 15.7k</div>
+                        <div class="stat">💬 324</div>
+                    </div>
+                    <button class="read-btn">READ GUIDE</button>
+                </div>
+            </div>
+
+            
+            <div class="guide-card">
+                <div class="guide-image">🎯</div>
+                <div class="guide-content">
+                    <div class="guide-meta">
+                        <span class="guide-difficulty">Advanced</span>
+                        <span>25 min read</span>
+                    </div>
+                    <h3>Sniper Positioning Guide</h3>
+                    <p>Learn the best sniper spots and angles on all maps</p>
+                    <div class="guide-stats">
+                        <div class="stat">👍 1.8k</div>
+                        <div class="stat">👁️ 12.3k</div>
+                        <div class="stat">💬 187</div>
+                    </div>
+                    <button class="read-btn">READ GUIDE</button>
+                </div>
+            </div>
+
+            
+            <div class="guide-card">
+                <div class="guide-image">🛡️</div>
+                <div class="guide-content">
+                    <div class="guide-meta">
+                        <span class="guide-difficulty">Beginner</span>
+                        <span>10 min read</span>
+                    </div>
+                    <h3>Drop Zone Strategy</h3>
+                    <p>Choose the perfect landing spot and survive early game</p>
+                    <div class="guide-stats">
+                        <div class="stat">👍 3.1k</div>
+                        <div class="stat">👁️ 18.9k</div>
+                        <div class="stat">💬 412</div>
+                    </div>
+                    <button class="read-btn">READ GUIDE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="weapons-section">
+        <h2 class="section-title">WEAPON TIER LIST</h2>
+        <div class="weapons-grid">
+            
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <div class="weapon-icon">🔫</div>
+                    <div class="weapon-name">M416</div>
+                </div>
+                <div class="weapon-stats">
+                    <div class="weapon-stat damage">
+                        <div>Damage</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat stability">
+                        <div>Stability</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat range">
+                        <div>Range</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat fire-rate">
+                        <div>Fire Rate</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                </div>
+                <p><strong>Best for:</strong> All-around combat, medium range</p>
+                <p><strong>Recommended attachments:</strong> Compensator, Vertical Grip, 4x Scope</p>
+            </div>
+
+            
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <div class="weapon-icon">🎯</div>
+                    <div class="weapon-name">AWM</div>
+                </div>
+                <div class="weapon-stats">
+                    <div class="weapon-stat damage">
+                        <div>Damage</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat stability">
+                        <div>Stability</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat range">
+                        <div>Range</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat fire-rate">
+                        <div>Fire Rate</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                </div>
+                <p><strong>Best for:</strong> Long-range sniping, one-shot kills</p>
+                <p><strong>Recommended attachments:</strong> 8x Scope, Cheek Pad, Extended Mag</p>
+            </div>
+
+            
+            <div class="weapon-card">
+                <div class="weapon-header">
+                    <div class="weapon-icon">💥</div>
+                    <div class="weapon-name">AKM</div>
+                </div>
+                <div class="weapon-stats">
+                    <div class="weapon-stat damage">
+                        <div>Damage</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat stability">
+                        <div>Stability</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat range">
+                        <div>Range</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                    <div class="weapon-stat fire-rate">
+                        <div>Fire Rate</div>
+                        <div class="stat-bar"><div class="stat-fill"></div></div>
+                    </div>
+                </div>
+                <p><strong>Best for:</strong> Close-range combat, aggressive play</p>
+                <p><strong>Recommended attachments:</strong> Compensator, Red Dot, Extended Quickdraw</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showCategory(category) {
+            alert(`Showing ${category} guides! This feature will be available soon.`);
+        }
+
+        
+        document.querySelectorAll('.read-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const guideTitle = this.closest('.guide-card').querySelector('h3').textContent;
+                alert(`Opening guide: ${guideTitle}\nThis feature is coming soon!`);
+            });
+        });
+    </script>
+</body>
+</html>

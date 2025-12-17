@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG Mobile Pro Hub - Master Your Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        
+        .header {
+            background-color: #1a1a1a;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0b90b;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: #f0b90b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        .nav-links a.active {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                       url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #f0b90b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #cccccc;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #f0b90b;
+            color: #000;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #f0b90b;
+            border: 2px solid #f0b90b;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(240, 185, 11, 0.3);
+        }
+
+        
+        .stats {
+            background-color: #1a1a1a;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #f0b90b;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-text {
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        
+        .features {
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #f0b90b;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #f0b90b;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #f0b90b;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .feature-card li {
+            margin-bottom: 8px;
+            color: #cccccc;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-card li:before {
+            content: "✓";
+            color: #f0b90b;
+            position: absolute;
+            left: 0;
+        }
+
+        
+        .popular-guides {
+            background: #1a1a1a;
+            padding: 80px 0;
+        }
+
+        .guides-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .guide-card {
+            background: #0a0a0a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .guide-header {
+            background: linear-gradient(45deg, #f0b90b, #e0a90b);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .guide-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .guide-card h3 {
+            color: #000;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .guide-content {
+            padding: 25px;
+        }
+
+        .guide-content p {
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        .guide-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #f0b90b;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        
+        .cta-section {
+            background: linear-gradient(135deg, #f0b90b, #e0a90b);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #333;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-dark {
+            background-color: #000;
+            color: #f0b90b;
+            border: 2px solid #000;
+        }
+
+        .btn-dark:hover {
+            background-color: transparent;
+            color: #000;
+        }
+
+        
+        .footer {
+            background-color: #1a1a1a;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #f0b90b;
+        }
+
+        .copyright {
+            color: #666;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid,
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <nav class="nav">
+            <a href="file:///C:/Users/Nurgisa/Desktop/index.html" class="logo">PUBG PRO HUB</a>
+            <div class="nav-links">
+                <a href="file:///C:/Users/Nurgisa/Desktop/index.html">Home</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html">Guides</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/esports.html">Esports</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>WIN WITH STRATEGY</h1>
+            <p>Become a PUBG Mobile professional with our guides, team finder, and esports insights. Dominate every match with proven strategies.</p>
+            <div class="cta-buttons">
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html" class="btn btn-primary">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html" class="btn btn-secondary">View Guides</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number">50,000+</span>
+                <span class="stat-text">Active Players</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">1,200+</span>
+                <span class="stat-text">Tournaments Won</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">95%</span>
+                <span class="stat-text">Skill Improvement</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-text">Community Support</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="features">
+        <h2 class="section-title">WHY CHOOSE PRO HUB?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Expert Guides</h3>
+                <p>Learn from professional players and top-ranked competitors</p>
+                <ul>
+                    <li>Weapon mastery guides</li>
+                    <li>Map strategy breakdowns</li>
+                    <li>Advanced movement techniques</li>
+                    <li>Team composition strategies</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Smart Teammate Finder</h3>
+                <p>Find the perfect squad members with our advanced matching system</p>
+                <ul>
+                    <li>Rank-based matching</li>
+                    <li>Playstyle compatibility</li>
+                    <li>Language preference filters</li>
+                    <li>Schedule coordination</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Esports Center</h3>
+                <p>Stay updated with the competitive PUBG Mobile scene</p>
+                <ul>
+                    <li>Tournament schedules</li>
+                    <li>Pro team analysis</li>
+                    <li>Live match tracking</li>
+                    <li>Player statistics</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="popular-guides">
+        <div class="guides-container">
+            <h2 class="section-title">POPULAR GUIDES</h2>
+            <div class="guides-grid">
+                <div class="guide-card">
+                    <div class="guide-header">
+                        <div class="guide-icon">🎮</div>
+                        <h3>Final Zone Domination</h3>
+                    </div>
+                    <div class="guide-content">
+                        <p>Master the art of positioning and decision making in the final circles. Learn when to engage and when to hold position.</p>
+                        <div class="guide-stats">
+                            <span>15 min read</span>
+                            <span>2.4k likes</span>
+                        </div>
+                        <a href="guides.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Read Guide</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-header">
+                        <div class="guide-icon">🔫</div>
+                        <h3>Weapon Loadout Guide</h3>
+                    </div>
+                    <div class="guide-content">
+                        <p>Discover the best weapon combinations for different playstyles and situations. From close combat to long-range sniping.</p>
+                        <div class="guide-stats">
+                            <span>20 min read</span>
+                            <span>1.8k likes</span>
+                        </div>
+                        <a href="guides.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Read Guide</a>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-header">
+                        <div class="guide-icon">🗺️</div>
+                        <h3>Map Strategy Series</h3>
+                    </div>
+                    <div class="guide-content">
+                        <p>Complete breakdown of all maps - best drop locations, rotation paths, and strategic positions for each zone.</p>
+                        <div class="guide-stats">
+                            <span>30 min read</span>
+                            <span>3.1k likes</span>
+                        </div>
+                        <a href="guides.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>READY TO BECOME PRO?</h2>
+            <p>Join thousands of players who have improved their skills and reached higher ranks with PUBG Pro Hub</p>
+            <div class="cta-buttons">
+                <a href="teammates.html" class="btn btn-dark">Start Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="file:///C:/Users/Nurgisa/Desktop/index.html">Home</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html">Guides</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/esports.html">Esports</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 PUBG Mobile Pro Hub. All rights reserved. This site is not affiliated with PUBG Corporation.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + '+';
+                    }
+                }, 30);
+            });
+        }
+
+        
+        window.addEventListener('load', animateStats);
+    </script>
+</body>
+</html>

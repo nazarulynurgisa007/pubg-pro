@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esports - PUBG Mobile Pro Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        
+        .header {
+            background-color: #1a1a1a;
+            padding: 20px 0;
+            border-bottom: 2px solid #f0b90b;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: #f0b90b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        .nav-links a.active {
+            color: #f0b90b;
+            background-color: #333;
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8));
+            padding: 120px 20px 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f0b90b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        
+        .live-matches {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #f0b90b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-badge {
+            background: #e53e3e;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .match-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .match-tournament {
+            color: #f0b90b;
+            font-weight: bold;
+        }
+
+        .match-time {
+            background: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-logo {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .team-name {
+            color: #f0b90b;
+            font-weight: bold;
+        }
+
+        .vs {
+            color: #cccccc;
+            font-weight: bold;
+            margin: 0 20px;
+        }
+
+        .match-score {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f0b90b;
+        }
+
+        .watch-btn {
+            width: 100%;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .watch-btn:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+
+        
+        .tournaments {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .tournaments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tournament-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid #f0b90b;
+            transition: transform 0.3s ease;
+        }
+
+        .tournament-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tournament-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tournament-name {
+            color: #f0b90b;
+            font-size: 1.3rem;
+        }
+
+        .tournament-prize {
+            background: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            color: #f0b90b;
+            font-weight: bold;
+        }
+
+        .tournament-info {
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: transparent;
+            color: #f0b90b;
+            border: 2px solid #f0b90b;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: #f0b90b;
+            color: #000;
+        }
+
+        
+        .teams-ranking {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .ranking-table {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 50px 1fr 100px 100px 100px;
+            gap: 20px;
+            padding: 20px;
+            background: #333;
+            font-weight: bold;
+            color: #f0b90b;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 100px 100px 100px;
+            gap: 20px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+            transition: background 0.3s ease;
+        }
+
+        .table-row:hover {
+            background: #252525;
+        }
+
+        .rank {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .rank-1 { color: #f0b90b; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
+        .team-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-logo-small {
+            font-size: 1.2rem;
+        }
+
+        
+        .footer {
+            background-color: #1a1a1a;
+            padding: 50px 0 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #f0b90b;
+        }
+
+        .copyright {
+            color: #666;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .matches-grid,
+            .tournaments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 40px 1fr 80px 80px 80px;
+                gap: 10px;
+                padding: 15px 10px;
+            }
+            
+            .teams {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .vs {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <nav class="nav">
+            <a href="file:///C:/Users/Nurgisa/Desktop/index.html" class="logo">PUBG PRO HUB</a>
+            <div class="nav-links">
+                <a href="file:///C:/Users/Nurgisa/Desktop/index.html">Home</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html">Guides</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/esports.html">Esports</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <section class="hero">
+        <h1>PUBG MOBILE ESPORTS</h1>
+        <p>Follow the competitive scene, watch live matches, and track your favorite pro teams</p>
+    </section>
+
+    
+    <section class="live-matches">
+        <h2 class="section-title">
+            LIVE MATCHES
+            <span class="live-badge">LIVE</span>
+        </h2>
+        <div class="matches-grid">
+            
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-tournament">PMGC 2024</div>
+                    <div class="match-time">BO5 - Game 3</div>
+                </div>
+                <div class="teams">
+                    <div class="team">
+                        <div class="team-logo">⚡</div>
+                        <div class="team-name">NOVA ESPORTS</div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team">
+                        <div class="team-logo">🌟</div>
+                        <div class="team-name">ALPHA7</div>
+                    </div>
+                </div>
+                <div class="match-score">
+                    <div class="score">2</div>
+                    <div class="score">1</div>
+                </div>
+                <button class="watch-btn">WATCH LIVE</button>
+            </div>
+
+            
+            <div class="match-card">
+                <div class="match-header">
+                    <div class="match-tournament">PMPL SEA</div>
+                    <div class="match-time">BO3 - Game 2</div>
+                </div>
+                <div class="teams">
+                    <div class="team">
+                        <div class="team-logo">🔥</div>
+                        <div class="team-name">BIGETRON RA</div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team">
+                        <div class="team-logo">⚔️</div>
+                        <div class="team-name">EVOS</div>
+                    </div>
+                </div>
+                <div class="match-score">
+                    <div class="score">1</div>
+                    <div class="score">1</div>
+                </div>
+                <button class="watch-btn">WATCH LIVE</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tournaments">
+        <h2 class="section-title">UPCOMING TOURNAMENTS</h2>
+        <div class="tournaments-grid">
+            
+            <div class="tournament-card">
+                <div class="tournament-header">
+                    <div class="tournament-name">PMGC 2024</div>
+                    <div class="tournament-prize">$4M</div>
+                </div>
+                <div class="tournament-info">
+                    <div class="info-item">
+                        <span>Start Date:</span>
+                        <span>Dec 15, 2024</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Region:</span>
+                        <span>Global</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Teams:</span>
+                        <span>48</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Format:</span>
+                        <span>League + Finals</span>
+                    </div>
+                </div>
+                <button class="register-btn">VIEW DETAILS</button>
+            </div>
+
+            
+            <div class="tournament-card">
+                <div class="tournament-header">
+                    <div class="tournament-name">PMPL SEA</div>
+                    <div class="tournament-prize">$200K</div>
+                </div>
+                <div class="tournament-info">
+                    <div class="info-item">
+                        <span>Start Date:</span>
+                        <span>Nov 20, 2024</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Region:</span>
+                        <span>Southeast Asia</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Teams:</span>
+                        <span>20</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Format:</span>
+                        <span>3 Weeks League</span>
+                    </div>
+                </div>
+                <button class="register-btn">VIEW DETAILS</button>
+            </div>
+
+            
+            <div class="tournament-card">
+                <div class="tournament-header">
+                    <div class="tournament-name">PMCC Europe</div>
+                    <div class="tournament-prize">$100K</div>
+                </div>
+                <div class="tournament-info">
+                    <div class="info-item">
+                        <span>Start Date:</span>
+                        <span>Nov 10, 2024</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Region:</span>
+                        <span>Europe</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Teams:</span>
+                        <span>16</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Format:</span>
+                        <span>Group Stage + Finals</span>
+                    </div>
+                </div>
+                <button class="register-btn">VIEW DETAILS</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="teams-ranking">
+        <h2 class="section-title">GLOBAL TEAM RANKINGS</h2>
+        <div class="ranking-table">
+            <div class="table-header">
+                <div>#</div>
+                <div>TEAM</div>
+                <div>POINTS</div>
+                <div>WINS</div>
+                <div>KILLS</div>
+            </div>
+            
+            
+            <div class="table-row">
+                <div class="rank rank-1">1</div>
+                <div class="team-info">
+                    <div class="team-logo-small">⚡</div>
+                    <div>NOVA ESPORTS</div>
+                </div>
+                <div>2450</div>
+                <div>18</div>
+                <div>324</div>
+            </div>
+
+            
+            <div class="table-row">
+                <div class="rank rank-2">2</div>
+                <div class="team-info">
+                    <div class="team-logo-small">🌟</div>
+                    <div>ALPHA7</div>
+                </div>
+                <div>2380</div>
+                <div>16</div>
+                <div>298</div>
+            </div>
+
+            
+            <div class="table-row">
+                <div class="rank rank-3">3</div>
+                <div class="team-info">
+                    <div class="team-logo-small">🔥</div>
+                    <div>BIGETRON RA</div>
+                </div>
+                <div>2310</div>
+                <div>15</div>
+                <div>287</div>
+            </div>
+
+            
+            <div class="table-row">
+                <div class="rank">4</div>
+                <div class="team-info">
+                    <div class="team-logo-small">⚔️</div>
+                    <div>EVOS</div>
+                </div>
+                <div>2250</div>
+                <div>14</div>
+                <div>276</div>
+            </div>
+
+            
+            <div class="table-row">
+                <div class="rank">5</div>
+                <div class="team-info">
+                    <div class="team-logo-small">🎯</div>
+                    <div>TEAM SOUL</div>
+                </div>
+                <div>2180</div>
+                <div>13</div>
+                <div>265</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="file:///C:/Users/Nurgisa/Desktop/index.html">Home</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/Find%20teammates.html">Find Teammates</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/guides.html">Guides</a>
+                <a href="file:///C:/Users/Nurgisa/Desktop/esports.html">Esports</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 PUBG Mobile Pro Hub. All rights reserved. This site is not affiliated with PUBG Corporation.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        document.querySelectorAll('.watch-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const tournament = this.closest('.match-card').querySelector('.match-tournament').textContent;
+                alert(`Opening live stream for ${tournament}\nThis feature will be available soon!`);
+            });
+        });
+
+        
+        document.querySelectorAll('.register-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const tournament = this.closest('.tournament-card').querySelector('.tournament-name').textContent;
+                alert(`Showing details for ${tournament}\nFull tournament information coming soon!`);
+            });
+        });
+    </script>
+</body>
+</html>
